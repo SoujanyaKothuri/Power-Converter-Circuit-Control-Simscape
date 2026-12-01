@@ -37,185 +37,196 @@ jobs:
     name: Code Check
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: Check
 
   grid-forming-converter:
     name: Grid-Forming Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: GFM:AllTest
 
   llc-resonant-converter:
     name: LLC Resonant Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: LLC:AllTest
 
   cllc-resonant-converter:
     name: CLLC Bidirectional Resonant Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: CLLC:AllTest
 
   dual-active-bridge:
     name: Dual-Active-Bridge Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: DAB:AllTest
 
   dab-thermal-analysis:
     name: Dual-Active-Bridge Thermal Analysis with Custom MOSFET Model
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: DeviceThermal:AllTest
 
   totem-pole-boost-pfc:
     name: Totem-Pole Boost PFC Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: TotemPoleBoostPFC:AllTest
 
   boost-pfc:
     name: Boost PFC Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: BoostPFC:AllTest
 
   interleaved-boost-pfc:
     name: Interleaved Boost PFC Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: InterleavedBoostPFC:AllTest
 
   non-isolated-dcdc:
     name: Non-Isolated DC-DC Converter
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: NonIsolatedDCDC:AllTest
 
   pwm-generators:
     name: PWM Generators
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2026au3
+          release: R2026a
           products: Simulink Simscape Simscape_Electrical Simulink_Control_Design Control_System_Toolbox Stateflow System_Identification_Toolbox
           cache: true
       - uses: matlab-actions/run-build@v3
         with:
+          startup-options: -nojvm
           tasks: Components:PWMGeneratorTest
